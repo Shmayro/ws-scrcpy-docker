@@ -8,25 +8,24 @@ Scrcpy web client running on Docker 🚀
 [![GitHub Stars](https://img.shields.io/github/stars/shmayro/ws-scrcpy-docker?style=social)](https://github.com/shmayro/ws-scrcpy-docker/stargazers)
 
 ### How to connect devices during scrcpy-web startup
-```dockerfile
+```yaml
 services:
   dockerify-android:
     container_name: dockerify-android
     image: shmayro/dockerify-android:latest
-    build:
-      context: .
     ports:
       - "5555:5555"
     volumes:
       - ./data:/data
       - ./extras:/extras
+      - ./shared:/shared # /sdcard/Shared in Android, remove to disable
     environment:
       DNS: one.one.one.one
-      RAM_SIZE: 2048
+      # RAM_SIZE: 4096
       # Optional screen resolution in WIDTHxHEIGHT format
-      SCREEN_RESOLUTION: 720x720
+      #SCREEN_RESOLUTION: 720x720
       # Optional screen density (dpi)
-      SCREEN_DENSITY: 227
+      #SCREEN_DENSITY: 227
       ROOT_SETUP: 0 # set to 1 to enable rooting
       GAPPS_SETUP: 0 # set to 1 to install PICO GAPPS
       ARM_TRANSLATION: 1 # set to 1 to enable ARM translation (allows ARM64 apps)
@@ -50,6 +49,8 @@ services:
         npm start
       "
 ```
+
+Create the shared folder first (`mkdir shared`), so that it belongs to you. Files you put in it appear in Android as `/sdcard/Shared`, and the other way round. It needs dockerify-android 1.1.0 or later: [how it works and its limits](https://github.com/Shmayro/dockerify-android/blob/main/shared-folder/README.md).
 
 ### Versioning and Releases
 
